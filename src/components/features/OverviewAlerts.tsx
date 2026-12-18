@@ -1,0 +1,8 @@
+import { Bell, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import type { LiveRecord } from '@/lib/api';
+import { displayValue } from '@/lib/api';
+import { formatTime } from '@/lib/access';
+export default function OverviewAlerts({alerts,pending,error}:{alerts:LiveRecord[];pending:boolean;error:boolean}){
+ return <section className="panel p-5 md:p-6"><div className="flex items-center justify-between"><h2 className="section-title">Medical alerts</h2><Link to="/workspace/alerts" className="flex min-h-11 items-center gap-1.5 text-[10px] font-semibold text-primary">View all<ArrowUpRight size={13}/></Link></div>{pending?<div className="mt-5 h-20 rounded bg-muted" aria-label="Loading alerts"/>:alerts.length?<div className="mt-3 divide-y">{alerts.map(a=><div key={a.id} className="alert-row rounded-lg px-2 py-4"><div className="flex justify-between gap-3"><p className="text-sm font-semibold">{displayValue(a.title)}</p><span className="text-xs text-muted-foreground">{displayValue(a.severity)}</span></div><p className="mt-2 text-xs text-muted-foreground">{a.verified_at?`Verified ${formatTime(a.verified_at)}`:'Unverified alert'}</p></div>)}</div>:<div className="flex min-h-[132px] flex-col items-center justify-center gap-2"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-background"><Bell size={18} className="text-muted-foreground"/></span><p className="text-xs font-medium">{error?'Unable to retrieve live alerts.':'No live records found in database.'}</p><p className="flex items-center gap-1 text-[10px] text-muted-foreground"><ShieldCheck size={11}/>Only current alerts are displayed</p></div>}</section>;
+}

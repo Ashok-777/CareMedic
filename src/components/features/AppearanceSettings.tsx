@@ -1,0 +1,17 @@
+import { Check, Monitor, Moon, RotateCcw, Sun, type LucideIcon } from 'lucide-react';
+import { useTheme } from '@/hooks/useTheme';
+import { cn } from '@/lib/utils';
+import type { ThemeMode, ThemePalette } from '@/lib/theme';
+const MODES: { key: ThemeMode; label: string; icon: LucideIcon }[] = [{ key: 'light', label: 'Light', icon: Sun }, { key: 'dark', label: 'Dark', icon: Moon }, { key: 'system', label: 'System', icon: Monitor }];
+const PALETTES: { key: ThemePalette; label: string }[] = [{ key: 'teal', label: 'Clinical teal' }, { key: 'forest', label: 'Forest green' }, { key: 'terracotta', label: 'Warm terracotta' }];
+export default function AppearanceSettings() {
+ const { preferences, effectiveMode, update, reset } = useTheme();
+ return <div className="space-y-6"><p className="text-base leading-7 text-muted-foreground">Make this workspace yours. Changes apply immediately and are saved on this browser.</p>
+  <fieldset><legend className="label">Color mode</legend><div className="grid grid-cols-3 gap-2">{MODES.map(({ key, label, icon: Icon }) => <button type="button" key={key} aria-pressed={preferences.mode === key} onClick={() => update({ mode: key })} className={cn('appearance-option flex-col gap-2 py-4', preferences.mode === key && 'is-selected')}><Icon size={21} /><span>{label}</span></button>)}</div><p className="mt-2 text-sm text-muted-foreground">{preferences.mode === 'system' ? `Following your device: ${effectiveMode} mode.` : `${effectiveMode === 'dark' ? 'Dark' : 'Light'} mode is active.`}</p></fieldset>
+  <fieldset><legend className="label">Accent color</legend><div className="space-y-2">{PALETTES.map(({ key, label }) => <button type="button" key={key} aria-pressed={preferences.palette === key} onClick={() => update({ palette: key })} className={cn('appearance-option w-full justify-start', preferences.palette === key && 'is-selected')}><span data-swatch={key} className="theme-swatch" aria-hidden="true" /><span>{label}</span>{preferences.palette === key && <Check size={18} className="ml-auto" />}</button>)}</div></fieldset>
+  <fieldset><legend className="label">Panel shape</legend><div className="grid grid-cols-2 gap-2">{(['rounded', 'crisp'] as const).map(corners => <button key={corners} type="button" aria-pressed={preferences.corners === corners} onClick={() => update({ corners })} className={cn('appearance-option capitalize', preferences.corners === corners && 'is-selected')}>{corners}</button>)}</div></fieldset>
+  <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-4"><input type="checkbox" checked={preferences.reducedMotion} onChange={event => update({ reducedMotion: event.target.checked })} className="mt-1 h-5 w-5 accent-primary" /><span><span className="block font-semibold">Reduce motion</span><span className="mt-1 block text-sm leading-6 text-muted-foreground">Disable movement effects. Your device’s accessibility preference is always respected.</span></span></label>
+  <div className="rounded-xl border bg-background p-4"><p className="font-semibold text-primary">Your CareMedic workspace</p><p className="mt-1 text-sm text-muted-foreground">A live preview of your selected colors and panel style.</p><span className="mt-3 inline-flex rounded-lg bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">Verified sources only</span></div>
+  <button type="button" onClick={reset} className="btn-secondary w-full"><RotateCcw size={16} />Reset appearance</button>
+ </div>;
+}

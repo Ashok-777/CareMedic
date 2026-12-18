@@ -1,0 +1,2 @@
+[functions.care-assistant]
+verify_jwt = false

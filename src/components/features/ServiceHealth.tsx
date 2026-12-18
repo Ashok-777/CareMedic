@@ -1,0 +1,6 @@
+import { Server, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+export default function ServiceHealth({connected,pending}:{connected:boolean;pending:boolean}){
+ const services=[{name:'PostgreSQL database',status:pending?'Checking':connected?'Connected':'Unavailable',ready:connected&&!pending},{name:'Live synchronization',status:connected?'15s polling':'Unavailable',ready:connected},{name:'Maps & routing',status:'Not configured',ready:false},{name:'Telephony gateway',status:'Not configured',ready:false}];
+ return <section className="panel p-5"><div className="mb-4 flex items-center gap-2"><Server size={16} className="text-primary"/><h2 className="section-title text-sm">System connectivity</h2></div><div className="space-y-4">{services.map(s=><div key={s.name} className="service-row flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-xs"><span className="text-muted-foreground">{s.name}</span><span className={`flex items-center gap-1.5 ${s.ready?'text-primary':'text-muted-foreground'}`}><span className={`h-1.5 w-1.5 rounded-full ${s.ready?'bg-primary':'bg-muted-foreground/40'}`}/>{s.status}</span></div>)}</div><Link to="/help" className="mt-5 flex min-h-11 items-center justify-between border-t pt-3 text-[10px] font-semibold text-primary">View service configuration<ChevronRight size={13}/></Link></section>;
+}

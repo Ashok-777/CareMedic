@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function NotFound(){return <section className="panel flex min-h-[400px] flex-col items-center justify-center p-8 text-center"><p className="eyebrow">Page not found</p><h1 className="mt-4 text-3xl font-bold">This page is not available.</h1><p className="mt-3 text-sm text-muted-foreground">Return to your connected hospital workspace.</p><Link to="/" className="btn-primary mt-6">Hospital overview</Link></section>;}
