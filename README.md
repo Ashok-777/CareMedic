@@ -145,7 +145,7 @@ Alternatively, follow the frontend and backend setup instructions in their respe
 
 ## License
 
-This project is licensed under the **MIT License**. See the [LICENSE](https://github.com/Ashok-777/CareMedic/blob/main/LICENSE) file for more details.
+This project is licensed under the **MIT License**. See the LICENSE file for more details.
 
 ---
 
